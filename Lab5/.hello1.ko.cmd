@@ -1,0 +1,1 @@
+cmd_/home/shapovalovanton/repos/test2/hello1.ko := arm-eabi-ld -r -EL -z noexecstack -T ./scripts/module-common.lds -T ./arch/arm/kernel/module.lds  --build-id  -o /home/shapovalovanton/repos/test2/hello1.ko /home/shapovalovanton/repos/test2/hello1.o /home/shapovalovanton/repos/test2/hello1.mod.o ;  true

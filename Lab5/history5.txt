@@ -1,0 +1,150 @@
+    1  cd Downloads/
+    2  cd ..
+    3  uname -a; hostname; cat /proc/version; lscpu
+    4  sudo pat update && sudo apt upgrade -y
+    5  sudo apt update && sudo apt upgrade -y
+    6  cat /etc/apt/sources.list
+    7  sudo apt install vim -y
+    8  cd ~
+    9  cd Downloads/
+   10  man ls
+   11  ls -la
+   12  vi hi.sh
+   13  cat history.txt
+   14  cd /
+   15  cat history.txt
+   16  cat ~/history.txt
+   17  find ~ -name "history.txt"
+   18  pwd
+   19  find ~ -name "history.txt" 2>/dev/null
+   20  history > ~/history.txt
+   21  cat ~/history.txt
+   22  history -a
+   23  cd ~/repos/AK
+   24  git status
+   25  rsync -a --exclude='.git/' ~/repos/busybox/ ~/repos/AK/Lab4/busybox/
+   26  rsync -a --exclude='.git/' ~/repos/linux-stable/ ~/repos/AK/Lab4/linux-stable/
+   27  rsync -a --exclude='.git/' ~/repos/u-boot/ ~/repos/AK/Lab4/u-boot/
+   28  du -sh ~/repos/AK/Lab4/{busybox,linux-stable,u-boot}
+   29  git add Lab4/busybox Lab4/linux-stable Lab4/u-boot
+   30  git status
+   31  git commit -m "Add BusyBox, Linux and U-Boot"
+   32  git push origin main
+   33  іgit remote set-url origin git@github.com:ShapovalovAnton-46/AK.git
+   34  git remote -v
+   35  ssh -T git@github.com
+   36  ssh-keygen -t ed25519 -C "shapovalov.anton_io46@edu.kpi.ua"
+   37  git push origin main
+   38  git status
+   39  echo "ghp_*" >> .gitignore
+   40  git status
+   41  git pull --rebase origin main
+   42  git push origin main
+   43  clear
+   44  cd ..
+   45  cd test2
+   46  cd inc
+   47  vim hello1.h
+   48  cd ..
+   49  vim Makefile
+   50  export KDIR=$HOME/repos/linux-stable
+   51  export PATH=/opt/gcc-arm-8.3-2019.03-x86_64-arm-eabi/bin:$PATH
+   52  make clean
+   53  make ARCH=arm CROSS_COMPILE=arm-eabi- -C $KDIR M=$PWD modules
+   54  vim hello2.c
+   55  make clean
+   56  make ARCH=arm CROSS_COMPILE=arm-eabi- -C $KDIR M=$PWD modules
+   57  ls -la
+   58  mkdir -p ~/repos/busybox/install/lib/modules
+   59  cp ~/repos/test2/hello1.ko ~/repos/busybox/install/lib/modules/
+   60  cp ~/repos/test2/hello2.ko ~/repos/busybox/install/lib/modules/
+   61  mkdir -p ~/repos/busybox/_install/lib/modules
+   62  cp ~/repos/test2/hello1.ko ~/repos/busybox/_install/lib/modules/
+   63  cp ~/repos/test2/hello2.ko ~/repos/busybox/_install/lib/modules/
+   64  cd ~/repos/busybox/install
+   65  cd ~/repos/busybox/_install
+   66  find . -print0 | cpio --null -ov --format=newc | gzip > ../rootfs.cpio.gz
+   67  cd ..
+   68  qemu-system-arm -kernel install/boot/zImage -initrd rootfs.cpio.gz -machine virt -nographic -m 512 --append "root=/dev/ram0 rw console=ttyAMA0,115200 mem=512M"
+   69  qemu-system-arm -kernel _install/boot/zImage -initrd rootfs.cpio.gz -machine virt -nographic -m 512 --append "root=/dev/ram0 rw console=ttyAMA0,115200 mem=512M"
+   70  cd ..
+   71  cd test2
+   72  export KDIR=$HOME/repos/linux-stable
+   73  export PATH=/opt/gcc-arm-8.3-2019.03-x86_64-arm-eabi/bin:$PATH
+   74  make clean
+   75  make ARCH=arm CROSS_COMPILE=arm-eabi- -C $KDIR M=$PWD modules
+   76  export KDIR=$HOME/repos/linux-stable
+   77  export PATH=/opt/gcc-arm-8.3-2019.03-x86_64-arm-eabi/bin:$PATH
+   78  make clean
+   79  make ARCH=arm CROSS_COMPILE=arm-eabi- -C $KDIR M=$PWD modules
+   80  export KDIR=$HOME/repos/linux-stable
+   81  export PATH=/opt/gcc-arm-8.3-2019.03-x86_64-arm-eabi/bin:$PATH
+   82  make clean
+   83  make ARCH=arm CROSS_COMPILE=arm-eabi- -C $KDIR M=$PWD modules
+   84  nano hello2.c
+   85  export KDIR=$HOME/repos/linux-stable
+   86  export PATH=/opt/gcc-arm-8.3-2019.03-x86_64-arm-eabi/bin:$PATH
+   87  make clean
+   88  make ARCH=arm CROSS_COMPILE=arm-eabi- -C $KDIR M=$PWD modules
+   89  cp hello1.ko hello2.ko ~/repos/busybox/_install/lib/modules/
+   90  cd ..
+   91  cd test2
+   92  ls -la
+   93  mkdir -p ~/repos/busybox/_install/lib/modules
+   94  cp ~/repos/test2/hello1.ko ~/repos/busybox/_install/lib/modules/
+   95  cp ~/repos/test2/hello2.ko ~/repos/busybox/_install/lib/modules/
+   96  cd ~/repos/busybox/install
+   97  cd ~/repos/busybox/_install
+   98  find . -print0 | cpio --null -ov --format=newc | gzip > ../rootfs.cpio.gz
+   99  cd ..
+  100  qemu-system-arm -kernel _install/boot/zImage -initrd rootfs.cpio.gz -machine virt -nographic -m 512 --append "root=/dev/ram0 rw console=ttyAMA0,115200 mem=512M"
+  101  cd ..
+  102  cd AK
+  103  ls -la Lab5
+  104  git status
+  105  rsync -av   --exclude='.git/'   --exclude='*.o'   --exclude='*.ko'   --exclude='*.mod*'   --exclude='.*.cmd'   --exclude='Module.symvers'   --exclude='modules.order'   --exclude='.tmp_versions/'   ~/repos/test2/ ~/repos/AK/Lab5/
+  106  git status
+  107  ls -la Lab5
+  108  git add Lab5/
+  109  git commit -m "Add Lab5"
+  110  git push origin main
+  111  shapovalovanton@Ubuntu:~/repos/AK$ git status
+  112  On branch main
+  113  Your branch is up to date with 'origin/main'.
+  114  Untracked files:
+  115  	.gitignore
+  116  	Lab5/
+  117  nothing added to commit but untracked files present (use "git add" to track)
+  118  shapovalovanton@Ubuntu:~/repos/AK$ ls -la Lab5
+  119  total 32
+  120  drwx------ 3 shapovalovanton shapovalovanton 4096 Dec  3 12:34 .
+  121  drwxrwxr-x 6 shapovalovanton shapovalovanton 4096 Dec  3 13:19 ..
+  122  -rw-rw-r-- 1 shapovalovanton shapovalovanton   81 Dec  3 12:04 Kbuild
+  123  -rw-rw-r-- 1 shapovalovanton shapovalovanton  233 Dec  3 12:07 Makefile
+  124  -rw-rw-r-- 1 shapovalovanton shapovalovanton 3232 Dec  3 12:32 hello1.c
+  125  -rw-rw-r-- 1 shapovalovanton shapovalovanton 2842 Dec  3 12:34 hello2.c
+  126  -rw-rw-r-- 1 shapovalovanton shapovalovanton  792 Nov 30 18:31 history4.txt
+  127  drwxrwxr-x 2 shapovalovanton shapovalovanton 4096 Dec  3 12:02 inc
+  128  shapovalovanton@Ubuntu:~/repos/AK$ git add Lab5/
+  129  shapovalovanton@Ubuntu:~/repos/AK$ git commit -m "Add Lab5"
+  130  [main 2dd56e614] Add Lab5
+  131  shapovalovanton@Ubuntu:~/repos/AK$ git push origin main
+  132  Username for 'https://github.com': shapovalov.anton_io46@edu.kpi.ua
+  133  Password for 'https://shapovalov.anton_io46%40edu.kpi.ua@github.com': 
+  134  remote: Invalid username or token. Password authentication is not supported for Git operations.
+  135  fatal: Authentication failed for 'https://github.com/ShapovalovAnton-46/AK.git/'
+  136  shapovalovanton@Ubuntu:~/repos/AK$ git push origin main
+  137  Username for 'https://github.com': shapovalov.anton_io46@edu.kpi.ua
+  138  Password for 'https://shapovalov.anton_io46%40edu.kpi.ua@github.com': 
+  139  To https://github.com/ShapovalovAnton-46/AK.git
+  140  error: failed to push some refs to 'https://github.com/ShapovalovAnton-46/AK.git'
+  141  hint: Updates were rejected because the remote contains work that you do not
+  142  hint: have locally. This is usually caused by another repository pushing to
+  143  hint: the same ref. If you want to integrate the remote changes, use
+  144  hint: 'git pull' before pushing again.
+  145  hint: See the 'Note about fast-forwards' in 'git push --help' for detail
+  146  mv .gitignore /tmp/AK.gitignore.local
+  147  git pull --rebase origin main
+  148  git push origin main
+  149  cd ~/repos/test2 
+  150  cd ~/repos/test2 && date && history > history5.txt
