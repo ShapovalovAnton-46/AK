@@ -1,0 +1,25 @@
+    1  cd Downloads/
+    2  cd ..
+    3  uname -a; hostname; cat /proc/version; lscpu
+    4  sudo pat update && sudo apt upgrade -y
+    5  sudo apt update && sudo apt upgrade -y
+    6  cat /etc/apt/sources.list
+    7  sudo apt install vim -y
+    8  cd ~
+    9  cd Downloads/
+   10  man ls
+   11  ls -la
+   12  vi hi.sh
+   13  cat history.txt
+   14  cd /
+   15  cat history.txt
+   16  cat ~/history.txt
+   17  find ~ -name "history.txt"
+   18  pwd
+   19  find ~ -name "history.txt" 2>/dev/null
+   20  history > ~/history.txt
+   21  cat ~/history.txt
+   22  history -a
+   23  cd ~/repos/busybox
+   24  qemu-system-arm -kernel _install/boot/zImage -initrd rootfs.cpio.gz -machine virt -nographic -m 512 --append "console=ttyAMA0,115200"
+   25  cd ~/repos/test2 && date && history > history4.txt
